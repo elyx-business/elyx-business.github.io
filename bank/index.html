@@ -170,6 +170,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
         <div class="stat"><span class="l">Рекомендованный лимит</span><span class="v" id="o-limit">—</span><span class="s">можно одобрить</span></div>
         <div class="stat"><span class="l">Прогноз разрыва</span><span class="v" id="o-gap">—</span><span class="s">при текущем тренде</span></div>
       </div>
+      <div class="stat" style="margin-top:10px"><span class="l">Прогноз выручки за 90 дней</span><span class="v" id="o-fc">—</span><span class="s">будущий денежный поток клиента</span></div>
       <div class="verdict" id="o-verdict">—</div>
     </div>
     <div class="note">Это не картинка — движок считает вживую по тем же сигналам, что в портфеле. Подвигайте ползунки: оценка, лимит и риск пересчитываются сразу.</div>
@@ -318,6 +319,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
     var og=document.getElementById("o-gap");og.textContent=gap;og.className="v "+gc;
     document.getElementById("o-verdict").textContent=verdict;
     document.getElementById("o-verdict").className="verdict "+vc;
+    var fc=Math.round(monthly*3*(1+(trend/100)*0.6));
+    var fcs=fc>=1000000?("≈ "+(fc/1000000).toFixed(1).replace(".",",")+" млн ₽"):("≈ "+fmt(fc)+" ₽");
+    var ofc=document.getElementById("o-fc");ofc.textContent=fcs;ofc.className="v "+(trend>=0?"ok":"warn");
   }
   for(var k2 in E)E[k2].addEventListener("input",calc);
   calc();
