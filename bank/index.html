@@ -5,7 +5,6 @@
 <title>Elyx для банков — концепт</title>
 <meta name="robots" content="noindex">
 <style>
-/* ===== шрифты Elyx (IBM Plex) ===== */
 @font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(../fonts/plex-cyrillic-400.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(../fonts/plex-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2122,U+2212,U+2192}
 @font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(../fonts/plex-cyrillic-500.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -13,24 +12,19 @@
 @font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(../fonts/plex-cyrillic-600.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(../fonts/plex-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2122,U+2212,U+2192}
 @font-face{font-family:"Plex Cond";font-weight:600;font-display:swap;src:url(../fonts/plex-cond-latin-600.woff2) format("woff2")}
-
 :root{
   --bg:#000;--surface:#141414;--surface-2:#1d1d1d;--line:#262626;--line-strong:#404040;
   --text:#f2f1ed;--text-soft:#a8a7a2;--text-mute:#75746f;
   --ok:#3ccf82;--ok-bg:#0c2919;--ok-ink:#93ebbb;
   --warn:#f0b13c;--warn-bg:#2b1f07;--warn-ink:#f7d088;
   --bad:#ff5d54;--bad-bg:#2f0f0d;--bad-ink:#ffa39d;
-  --accent:#d0584e;--accent-ink:#fff;
-  --radius:6px;
+  --accent:#d0584e;--accent-ink:#fff;--radius:6px;
   --font:"Plex","IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
-  --font-num:"Plex Cond","Plex","Roboto Condensed",sans-serif;
-  --bank:#d0584e; /* перекрашивается под банк */
+  --font-num:"Plex Cond","Plex","Roboto Condensed",sans-serif;--bank:#d0584e;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--text);font:15px/1.5 var(--font);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:460px;margin:0 auto;min-height:100vh;position:relative}
-
-/* ===== ВХОД ===== */
 #gate{position:fixed;inset:0;background:var(--bg);z-index:60;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;max-width:460px;margin:0 auto}
 .glogo{display:flex;align-items:center;gap:10px;margin-bottom:34px}
 .gmark{width:30px;height:30px;border-radius:7px;background:var(--text);color:#000;font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center;letter-spacing:-1px}
@@ -38,21 +32,16 @@ html,body{background:var(--bg);color:var(--text);font:15px/1.5 var(--font);font-
 #gate h1{font-size:27px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}
 #gate p.lede{color:var(--text-soft);margin-bottom:26px;font-size:15px}
 .glabel{font-size:12.5px;color:var(--text-soft);margin-bottom:7px}
-#inn{width:100%;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);color:var(--text);
-  font:20px/1 var(--font-num);letter-spacing:1px;padding:16px;outline:none;font-variant-numeric:tabular-nums}
+#inn{width:100%;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);color:var(--text);font:20px/1 var(--font-num);letter-spacing:1px;padding:16px;outline:none;font-variant-numeric:tabular-nums}
 #inn:focus{border-color:var(--text)}
-#gbtn{width:100%;margin-top:14px;background:var(--btn-bg,#f2f1ed);color:#000;border:0;border-radius:var(--radius);
-  font:600 16px var(--font);padding:16px;cursor:pointer}
+#gbtn{width:100%;margin-top:14px;background:#f2f1ed;color:#000;border:0;border-radius:var(--radius);font:600 16px var(--font);padding:16px;cursor:pointer}
 #gerr{color:var(--bad-ink);font-size:13.5px;margin-top:12px;min-height:18px}
 .ghint{color:var(--text-mute);font-size:12.5px;margin-top:22px;line-height:1.5}
 .gdis{color:var(--text-mute);font-size:11px;margin-top:28px;border-top:1px solid var(--line);padding-top:14px;line-height:1.5}
-
-/* ===== ШАПКА ===== */
 header{position:sticky;top:0;background:var(--bg);z-index:20;padding:16px 16px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
 .bbadge{width:28px;height:28px;border-radius:7px;background:#000;border:1.5px solid var(--bank);color:var(--bank);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
 .btitle{font-weight:600;font-size:15px;line-height:1.1}.btitle span{color:var(--text-mute);font-weight:400}
 .ktag{margin-left:auto;font-size:9.5px;letter-spacing:.4px;color:var(--text-mute);border:1px solid var(--line-strong);padding:3px 8px;border-radius:20px}
-
 main{padding:18px 16px 96px}
 .panel{display:none}.panel.on{display:block}
 h1.ph{font-size:23px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
@@ -60,19 +49,16 @@ h1.ph{font-size:23px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
 .live{display:inline-flex;align-items:center;gap:7px;color:var(--ok);font-size:12.5px;font-weight:600;margin-bottom:14px}
 .live .d{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-
 .hero{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
 .hlab{font-size:12.5px;color:var(--text-soft);margin-bottom:4px}
-.hval{font-family:var(--font-num);font-size:34px;font-weight:600;line-height:1;letter-spacing:.5px}
+.hval{font-family:var(--font-num);font-size:33px;font-weight:600;line-height:1;letter-spacing:.5px}
 .hsub{font-size:12.5px;color:var(--text-mute);margin-top:7px;line-height:1.4}
-
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .stat{display:flex;flex-direction:column;gap:2px;padding:13px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .stat .l{font-size:12px;color:var(--text-soft)}
 .stat .v{font-family:var(--font-num);font-size:26px;font-weight:600;line-height:1.1}
 .stat .s{font-size:12px;color:var(--text-mute)}
 .ok{color:var(--ok-ink)}.warn{color:var(--warn-ink)}.bad{color:var(--bad-ink)}.acc{color:var(--bank)}
-
 .sect{font-size:12.5px;font-weight:600;color:var(--text-soft);margin:16px 2px 9px}
 .lv-card{padding:4px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
 .lv-chk{display:flex;align-items:flex-start;gap:11px;padding:11px 0}
@@ -84,52 +70,40 @@ h1.ph{font-size:23px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
 .lv-t{flex:1;min-width:0}.lv-t b{font-size:13.5px;font-weight:600;line-height:1.25;display:block}
 .lv-t small{font-size:11.5px;color:var(--text-soft)}
 .lv-s{font-family:var(--font-num);font-weight:600;font-size:14px;white-space:nowrap;padding-top:1px}
-
 .line{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;gap:12px}
 .line:last-child{border-bottom:none}.line b{font-family:var(--font-num);font-weight:600}
 .lt{min-width:0}.lt b{font-family:var(--font);font-size:14px;font-weight:600;display:block}.lt small{font-size:11.5px;color:var(--text-soft)}
-
 .chip{display:inline-block;padding:3px 9px;border-radius:4px;font-weight:600;font-size:12.5px;margin:0 6px 6px 0}
 .cok{background:var(--ok-bg);color:var(--ok-ink)}.cno{background:var(--surface-2);color:var(--text-mute)}
-
-.bars{display:flex;align-items:flex-end;gap:5px;height:48px;margin:12px 0 6px}
-.bar{flex:1;background:var(--line-strong);border-radius:3px 3px 0 0}.bar.g{background:var(--ok)}
-
-.search{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:13px 14px;margin-bottom:14px;color:var(--text-mute);font-size:14px}
-.nba{background:var(--ok-bg);border:1px solid #17432c;border-radius:10px;padding:4px 14px;margin-top:4px}
 .fun{height:26px;border-radius:5px;display:flex;align-items:center;padding:0 11px;font-size:12px;font-weight:600;color:#06240f;margin-bottom:8px;font-family:var(--font)}
-
+.wallet{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:10px 0 6px}
+.wallet .mine{background:var(--ok);color:#06240f;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12.5px}
+.wallet .them{background:var(--bad-bg);color:var(--bad-ink);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12.5px;flex:1}
+.callout{border-radius:10px;padding:13px 14px;margin-top:14px}
+.c-ok{background:var(--ok-bg);border:1px solid #17432c}
+.c-warn{background:var(--warn-bg);border:1px solid #4a3a12}
 .note{font-size:12px;color:var(--text-mute);line-height:1.5;margin-top:12px}
 .foot{font-size:11px;color:var(--text-mute);margin-top:18px;border-top:1px solid var(--line);padding-top:12px;line-height:1.5}
-
-/* таб-бар как в Elyx */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:460px;margin:0 auto;
-  display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--bg);border-top:1px solid var(--line);
-  padding-bottom:env(safe-area-inset-bottom)}
-.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:58px;
-  font:inherit;font-size:11px;color:var(--text-mute);background:none;border:0;cursor:pointer}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:460px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:58px;font:inherit;font-size:11px;color:var(--text-mute);background:none;border:0;cursor:pointer}
 .tabbar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tabbar button.on{color:var(--text)}
-.tabbar button.on svg{stroke:var(--bank)}
+.tabbar button.on{color:var(--text)}.tabbar button.on svg{stroke:var(--bank)}
 </style></head>
-
 <body>
 <div class="wrap">
 
-<!-- ВХОД -->
 <div id="gate">
   <div class="glogo"><div class="gmark">E</div><div class="gname">Elyx <span>для банков</span></div></div>
   <h1>Вход для банка-партнёра</h1>
-  <p class="lede">Доступ к портфелю открывается только банку-партнёру — по его ИНН. Данные клиентов банка недоступны посторонним.</p>
+  <p class="lede">Доступ к портфелю открывается только банку-партнёру по его ИНН. Данные клиентов банка недоступны посторонним.</p>
   <div class="glabel">ИНН вашего банка</div>
   <input id="inn" inputmode="numeric" maxlength="12" value="7710140679" autocomplete="off">
   <button id="gbtn">Войти в портфель</button>
   <div id="gerr"></div>
-  <div class="ghint">Демо открыто для Т-Банка (ИНН&nbsp;7710140679). Любой другой ИНН доступ не получит — банк видит только свой портфель.</div>
-  <div class="gdis">Концепт-предложение Elyx. Не является официальным продуктом банка. Все цифры и клиенты — условные, для демонстрации.</div>
+  <div class="ghint">Демо открыто для Т-Банка (ИНН 7710140679). Любой другой ИНН доступ не получит — банк видит только свой портфель.</div>
+  <div class="gdis">Концепт-предложение Elyx. Не является официальным продуктом банка. Все цифры и клиенты условные, для демонстрации.</div>
 </div>
 
-<!-- ШАПКА -->
 <header id="hdr" hidden>
   <div class="bbadge" id="hbadge">Т</div>
   <div class="btitle" id="htitle">Т-Банк <span>· Т-Бизнес</span></div>
@@ -141,26 +115,21 @@ h1.ph{font-size:23px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
   <!-- ПОРТФЕЛЬ -->
   <section class="panel on" id="p-home">
     <div class="live"><span class="d"></span>Сейчас · 48 200 бизнес-клиентов · в реальном времени</div>
-    <div class="hero">
-      <div class="hlab">Прогноз кредитных выдач сегодня</div>
-      <div class="hval acc">≈ 38 млн ₽</div>
-      <div class="hsub">рассчитано по сигналам роста в портфеле</div>
-    </div>
+    <div class="hero"><div class="hlab">Прогноз кредитных выдач сегодня</div><div class="hval acc">≈ 38 млн ₽</div><div class="hsub">рассчитано по сигналам роста в портфеле</div></div>
     <div class="stats">
       <div class="stat"><span class="l">В зоне риска</span><span class="v bad">3 140</span><span class="s">выручка проседает</span></div>
       <div class="stat"><span class="l">На росте</span><span class="v ok">5 870</span><span class="s">готовы к расширению</span></div>
     </div>
     <div class="sect">Живые сигналы</div>
     <div class="lv-card">
-      <div class="lv-chk"><div class="lv-tm now">сейчас</div><div class="lv-dot dg"></div><div class="lv-t"><b>«Север» — выручка +20% за неделю</b><small>готов к кредиту на расширение</small></div><div class="lv-s ok">+2,4 млн</div></div>
-      <div class="lv-chk"><div class="lv-tm">08:16</div><div class="lv-dot dr"></div><div class="lv-t"><b>«Талли» — 3-й день падения</b><small>риск кассового разрыва</small></div><div class="lv-s bad">риск</div></div>
+      <div class="lv-chk"><div class="lv-tm now">сейчас</div><div class="lv-dot dg"></div><div class="lv-t"><b>«Север» — выручка плюс 20% за неделю</b><small>готов к кредиту на расширение</small></div><div class="lv-s ok">+2,4 млн</div></div>
+      <div class="lv-chk"><div class="lv-tm">08:16</div><div class="lv-dot dr"></div><div class="lv-t"><b>«Талли» — третий день падения</b><small>риск кассового разрыва</small></div><div class="lv-s bad">риск</div></div>
       <div class="lv-chk"><div class="lv-tm">08:14</div><div class="lv-dot dg"></div><div class="lv-t"><b>«Корка» — ровный рост</b><small>кандидат на овердрафт</small></div><div class="lv-s ok">+600 тыс</div></div>
-      <div class="lv-chk"><div class="lv-tm">08:12</div><div class="lv-dot dbl"></div><div class="lv-t"><b>Новый бизнес на эквайринге</b><small>«Кофе&nbsp;&amp;&nbsp;Ко» · онбординг</small></div><div class="lv-s" style="color:#5b9bd5">новый</div></div>
-      <div class="lv-chk"><div class="lv-tm">08:09</div><div class="lv-dot da"></div><div class="lv-t"><b>«Лист» — скидки растут</b><small>маржа под давлением</small></div><div class="lv-s warn">следить</div></div>
+      <div class="lv-chk"><div class="lv-tm">08:12</div><div class="lv-dot dbl"></div><div class="lv-t"><b>Новый бизнес на эквайринге</b><small>«Кофе и Ко» · онбординг</small></div><div class="lv-s" style="color:#5b9bd5">новый</div></div>
     </div>
     <div class="sect">Сегменты портфеля</div>
     <div class="lv-card">
-      <div class="line"><div class="lt"><b>★ Звёзды — растут</b><small>кредиты, расширение</small></div><b class="ok">5 870</b></div>
+      <div class="line"><div class="lt"><b>Звёзды — растут</b><small>кредиты, расширение</small></div><b class="ok">5 870</b></div>
       <div class="line"><div class="lt"><b>Стабильные</b><small>депозиты, допродажи</small></div><b>31 200</b></div>
       <div class="line"><div class="lt"><b>Под риском</b><small>удержание</small></div><b class="bad">3 140</b></div>
       <div class="line"><div class="lt"><b>Новички</b><small>онбординг</small></div><b style="color:#5b9bd5">7 990</b></div>
@@ -168,108 +137,99 @@ h1.ph{font-size:23px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
     <div class="foot">Демо-портфель · цифры условные. Концепт Elyx для Т-Бизнес.</div>
   </section>
 
-  <!-- ГДЕ БАНК ТЕРЯЕТ -->
-  <section class="panel" id="p-loss">
-    <h1 class="ph">Где банк теряет деньги</h1>
-    <div class="psub">Анализ портфеля: что утекает мимо банка и как это вернуть</div>
-    <div class="hero">
-      <div class="hlab">Банк недополучает по портфелю</div>
-      <div class="hval bad">≈ 1,8 млрд ₽<span style="font-size:15px;color:var(--text-mute)">/год</span></div>
-      <div class="hsub">сумма упущенного и предотвратимого — её не видно в обычной отчётности</div>
-    </div>
-    <div class="lv-card">
-      <div class="line"><div class="lt"><b>Упущенные кредиты растущим</b><small>не предложили вовремя — ушли к другим</small></div><b class="bad">640 млн</b></div>
-      <div class="line"><div class="lt"><b>Отток клиентов к конкурентам</b><small>проседали, никто не удержал</small></div><b class="bad">520 млн</b></div>
-      <div class="line"><div class="lt"><b>Спящий эквайринг</b><small>клиенты мало проводят безнал</small></div><b class="warn">210 млн</b></div>
-      <div class="line"><div class="lt"><b>Предотвратимые дефолты</b><small>риск не заметили заранее</small></div><b class="warn">210 млн</b></div>
-      <div class="line"><div class="lt"><b>Простаивающие остатки</b><small>не продали депозит на свободные деньги</small></div><b class="warn">180 млн</b></div>
-    </div>
-    <div class="nba" style="margin-top:14px;padding:13px 14px">
-      <b class="ok" style="font-size:13.5px">Elyx возвращает это ранним сигналом</b>
-      <div class="note" style="color:#7bbf98;margin-top:4px">По каждому пункту система заранее показывает, к какому клиенту прийти и с чем — до того, как деньги утекли.</div>
-    </div>
-    <div class="foot">Демо · цифры условные.</div>
-  </section>
-
   <!-- КРЕДИТЫ -->
   <section class="panel" id="p-credit">
-    <h1 class="ph">Кредитный конвейер</h1>
-    <div class="psub">От сигнала до выдачи — весь поток портфеля</div>
+    <h1 class="ph">Кредитная машина</h1>
+    <div class="psub">Живой лимит на каждого клиента, пересчёт каждый день по продажам</div>
+    <div class="hero"><div class="hlab">Портфель предодобрен прямо сейчас</div><div class="hval ok">≈ 3,4 млрд ₽</div><div class="hsub">сумма лимитов, которые можно одобрить уже сегодня по реальному потоку</div></div>
+    <div class="callout c-ok">
+      <b class="ok" style="font-size:14px">Кредиты тем, кому банк обычно отказывает</b>
+      <div class="note" style="color:#7bbf98;margin-top:5px">8 900 клиентов без кредитной истории, но платёжеспособны по реальной выручке с кассы. Это новый сегмент заёмщиков: до 1,9 млрд ₽ нового портфеля, который сейчас проходит мимо банка.</div>
+    </div>
+    <div class="sect">Конвейер выдач</div>
     <div class="lv-card" style="padding:14px">
       <div class="fun" style="width:100%;background:var(--ok)">Готовы к кредиту · 1 420</div>
       <div class="fun" style="width:72%;background:#2ea36a">Предложено · 860</div>
       <div class="fun" style="width:40%;background:var(--ok-bg);color:var(--ok-ink);border:1px solid #2ea36a">Выдано за месяц · 240</div>
     </div>
     <div class="stats" style="margin-top:14px">
-      <div class="stat"><span class="l">Потенциал портфеля</span><span class="v ok">3,4 млрд</span><span class="s">₽ кредитов</span></div>
       <div class="stat"><span class="l">Выдано за месяц</span><span class="v">640 млн</span><span class="s">₽</span></div>
-    </div>
-    <div class="hero" style="margin-top:4px">
-      <div class="hlab">Срок до выдачи</div>
-      <div class="hval">11 дней → <span class="ok">3 дня</span></div>
-      <div class="hsub">клиент уже прогрет сигналом, решение быстрее</div>
+      <div class="stat"><span class="l">Срок до выдачи</span><span class="v ok">3 дня</span><span class="s">было 11</span></div>
     </div>
     <div class="foot">Демо · цифры условные.</div>
   </section>
 
-  <!-- КЛИЕНТЫ -->
-  <section class="panel" id="p-clients">
-    <h1 class="ph">Клиент под контролем</h1>
-    <div class="psub">Поиск и отслеживание по ИНН, названию или ФИО владельца</div>
-    <div class="search">🔍 Поиск: ИНН, название или ФИО</div>
-    <div class="lv-card" style="padding:14px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
-        <div><b style="font-size:15px;font-weight:600">ИП Иванов И. И.</b><div style="font-size:11.5px;color:var(--text-soft);margin-top:2px">«Север» · ИНН 7701234567 · 4 точки</div></div>
-        <b class="ok" style="font-family:var(--font-num);font-size:14px">▲ +18%</b>
-      </div>
-      <div class="bars">
-        <div class="bar" style="height:40%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:54%"></div><div class="bar" style="height:62%"></div><div class="bar g" style="height:80%"></div><div class="bar g" style="height:94%"></div>
-      </div>
-      <div style="font-size:11.5px;color:var(--text-mute);margin-bottom:10px">Выручка по неделям · растёт 4 недели подряд</div>
-      <div><span class="chip cok">Счёт ✓</span><span class="chip cok">Эквайринг ✓</span><span class="chip cno">Кредит —</span><span class="chip cno">Депозит —</span></div>
+  <!-- УДЕРЖАНИЕ -->
+  <section class="panel" id="p-retain">
+    <h1 class="ph">Удержание и доля кошелька</h1>
+    <div class="psub">Сколько оборотов клиентов проходит через вас, а сколько уходит конкурентам</div>
+    <div class="hero">
+      <div class="hlab">Доля оборотов портфеля через ваш эквайринг</div>
+      <div class="hval">62%</div>
+      <div class="wallet"><div class="mine" style="width:62%">вы · 62%</div><div class="them">конкуренты · 38%</div></div>
+      <div class="hsub">вернуть ушедшие обороты — потенциал около 2,6 млрд ₽ в год комиссии</div>
     </div>
-    <div class="sect">Что предложить (next best action)</div>
+    <div class="sect">Уводят обороты к конкуренту</div>
     <div class="lv-card">
-      <div class="line"><div class="lt"><b>Кредит на расширение</b><small>готовит 5-ю точку</small></div><b class="ok">2,4 млн</b></div>
-      <div class="line"><div class="lt"><b>Депозит на свободный остаток</b><small>1,2 млн ₽ лежат без дела</small></div><b class="ok">+доход</b></div>
+      <div class="lv-chk"><div class="lv-dot dr" style="margin-top:6px"></div><div class="lv-t"><b>«Талли»</b><small>доля безнала у вас упала с 90% до 40% — подключил чужой терминал</small></div><div class="lv-s bad">−50%</div></div>
+      <div class="lv-chk"><div class="lv-dot da" style="margin-top:6px"></div><div class="lv-t"><b>«Лист»</b><small>появился второй эквайер, обороты делятся</small></div><div class="lv-s warn">следить</div></div>
     </div>
-    <div class="note">Банк не ждёт заявки — система сама подсказывает, кому и что продать в нужный момент.</div>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat"><span class="l">Прогноз оттока</span><span class="v bad">−420</span><span class="s">клиентов / квартал</span></div>
+      <div class="stat"><span class="l">Удержано сигналом</span><span class="v ok">+260</span><span class="s">вовремя вмешались</span></div>
+    </div>
     <div class="foot">Демо · цифры условные.</div>
   </section>
 
   <!-- РИСК -->
   <section class="panel" id="p-risk">
     <h1 class="ph">Риск-радар</h1>
-    <div class="psub">18 клиентов приближаются к кассовому разрыву</div>
+    <div class="psub">Кто приближается к кассовому разрыву и через сколько недель</div>
     <div class="lv-card">
-      <div class="lv-chk"><div class="lv-tm" style="color:var(--bad);font-weight:600">~3 нед</div><div class="lv-dot dr"></div><div class="lv-t"><b>Бар «Талли»</b><small>выручка −22%, маржа тает</small></div><div class="lv-s bad">высокий</div></div>
+      <div class="lv-chk"><div class="lv-tm" style="color:var(--bad);font-weight:600">~3 нед</div><div class="lv-dot dr"></div><div class="lv-t"><b>Бар «Талли»</b><small>выручка минус 22%, маржа тает</small></div><div class="lv-s bad">высокий</div></div>
       <div class="lv-chk"><div class="lv-tm" style="color:var(--bad);font-weight:600">~5 нед</div><div class="lv-dot dr"></div><div class="lv-t"><b>Кафе «Лист»</b><small>скидки съедают прибыль</small></div><div class="lv-s bad">высокий</div></div>
-      <div class="lv-chk"><div class="lv-tm" style="color:var(--warn);font-weight:600">~7 нед</div><div class="lv-dot da"></div><div class="lv-t"><b>Шаурма «Хаш»</b><small>средний чек падает 4 недели</small></div><div class="lv-s warn">средний</div></div>
+      <div class="lv-chk"><div class="lv-tm" style="color:var(--warn);font-weight:600">~7 нед</div><div class="lv-dot da"></div><div class="lv-t"><b>Шаурма «Хаш»</b><small>средний чек падает четвёртую неделю</small></div><div class="lv-s warn">средний</div></div>
     </div>
-    <div class="nba" style="margin-top:14px;padding:13px 14px;background:var(--warn-bg);border-color:#4a3a12">
-      <b class="warn" style="font-size:13.5px">Действие банка</b>
-      <div class="note" style="color:#c9b96a;margin-top:4px">Реструктуризация, снижение лимита или ранний контакт — до дефолта, а не после.</div>
-    </div>
+    <div class="callout c-warn" style="margin-top:14px"><b class="warn" style="font-size:14px">Концентрация риска</b><div class="note" style="color:#c9b96a;margin-top:5px">60% риска портфеля — в сегменте баров и ночных точек. Видно заранее, можно ограничить выдачи именно туда.</div></div>
     <div class="stats" style="margin-top:14px">
-      <div class="stat"><span class="l">Потери на дефолтах</span><span class="v warn">−210 млн</span><span class="s">предотвратимо/год</span></div>
+      <div class="stat"><span class="l">Потери на дефолтах</span><span class="v warn">−210 млн</span><span class="s">предотвратимо / год</span></div>
       <div class="stat"><span class="l">Сигнал заранее</span><span class="v ok">2–3 мес</span><span class="s">до оборота по счёту</span></div>
     </div>
     <div class="foot">Демо · цифры условные.</div>
   </section>
 
+  <!-- ЭФФЕКТ -->
+  <section class="panel" id="p-effect">
+    <h1 class="ph">Эффект на P&amp;L банка</h1>
+    <div class="psub">Что это даёт банку в деньгах за год</div>
+    <div class="hero"><div class="hlab">Чистый эффект на прибыль банка</div><div class="hval ok">≈ +1 млрд ₽<span style="font-size:15px;color:var(--text-mute)">/год</span></div><div class="hsub">при полном охвате портфеля бизнес-клиентов</div></div>
+    <div class="sect" style="color:var(--ok)">Банк зарабатывает</div>
+    <div class="lv-card">
+      <div class="line"><div class="lt"><b>Новые кредиты по раннему сигналу</b></div><b class="ok">+640 млн</b></div>
+      <div class="line"><div class="lt"><b>Комиссии с возвращённых оборотов</b></div><b class="ok">+180 млн</b></div>
+      <div class="line"><div class="lt"><b>Новый сегмент заёмщиков</b></div><b class="ok">+1,9 млрд портфеля</b></div>
+    </div>
+    <div class="sect" style="color:var(--warn)">Банк перестаёт терять</div>
+    <div class="lv-card">
+      <div class="line"><div class="lt"><b>Предотвращённые дефолты</b></div><b class="warn">−210 млн</b></div>
+      <div class="line"><div class="lt"><b>Отток клиентов к конкурентам</b></div><b class="warn">−30%</b></div>
+      <div class="line"><div class="lt"><b>Ручной скоринг</b></div><b class="warn">автоматизирован</b></div>
+    </div>
+    <div class="callout c-ok" style="margin-top:14px"><b class="ok" style="font-size:14px">Окупается с первого квартала</b><div class="note" style="color:#7bbf98;margin-top:5px">Форматы: white-label в Т-Бизнес, виджет в личном кабинете клиента или поставка сигналов в кредитный скоринг.</div></div>
+    <div class="foot">Демо · цифры условные.</div>
+  </section>
+
 </main>
 
-<!-- ТАБ-БАР -->
 <nav class="tabbar" id="tabbar" hidden>
   <button class="on" data-t="p-home"><svg viewBox="0 0 24 24"><path d="M4 13h7V4H4zM13 20h7v-9h-7zM13 4v4h7V4zM4 20h7v-4H4z"/></svg>Портфель</button>
-  <button data-t="p-loss"><svg viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M14 17h7v-7"/></svg>Потери</button>
   <button data-t="p-credit"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Кредиты</button>
-  <button data-t="p-clients"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0113 0"/></svg>Клиенты</button>
+  <button data-t="p-retain"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V6z"/><path d="M9 12l2 2 4-4"/></svg>Удержание</button>
   <button data-t="p-risk"><svg viewBox="0 0 24 24"><path d="M12 3L2 20h20z"/><path d="M12 10v5M12 17.5v.5"/></svg>Риск</button>
+  <button data-t="p-effect"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M15 8h5v5"/></svg>Эффект</button>
 </nav>
 
 </div>
-
 <script>
 (function(){
   var BANKS={
@@ -278,12 +238,10 @@ h1.ph{font-size:23px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
   };
   var inn=document.getElementById("inn"),err=document.getElementById("gerr");
   function enter(){
-    var v=inn.value.replace(/\D/g,"");
-    var b=BANKS[v];
+    var v=inn.value.replace(/\D/g,""),b=BANKS[v];
     if(!b){err.textContent="ИНН не найден в партнёрской программе. Доступ только для банка-партнёра.";return;}
     document.documentElement.style.setProperty("--bank",b.color);
-    document.getElementById("hbadge").textContent=b.badge;
-    document.getElementById("hbadge").style.borderColor=b.color;
+    var hb=document.getElementById("hbadge");hb.textContent=b.badge;hb.style.borderColor=b.color;hb.style.color=b.color;
     document.getElementById("htitle").innerHTML=b.name+' <span>· '+b.sub+'</span>';
     document.getElementById("gate").style.display="none";
     ["hdr","appmain","tabbar"].forEach(function(id){document.getElementById(id).hidden=false;});
