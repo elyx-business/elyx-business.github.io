@@ -192,6 +192,14 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <div class="fun" style="width:72%;background:#2ea36a">Предложено · 860</div>
       <div class="fun" style="width:40%;background:var(--ok-bg);color:var(--ok-ink);border:1px solid #2ea36a">Выдано за месяц · 240</div>
     </div>
+    <div class="sect">Список клиентов для кредита</div>
+    <div class="lv-card" style="padding:6px 14px">
+      <div class="line"><div class="lt"><b>«Север»</b><small>оборот +20% за неделю · безнал 78%</small></div><div style="text-align:right"><b class="ok">2,4 млн</b><small style="display:block;color:var(--text-mute)">лимит</small></div></div>
+      <div class="line"><div class="lt"><b>«Корка»</b><small>ровный рост 6 недель · возвратов 2%</small></div><div style="text-align:right"><b class="ok">600 тыс</b><small style="display:block;color:var(--text-mute)">овердрафт</small></div></div>
+      <div class="line"><div class="lt"><b>«Кофе и Ко»</b><small>новый клиент · 3 месяца истории</small></div><div style="text-align:right"><b class="warn">300 тыс</b><small style="display:block;color:var(--text-mute)">с ограничением</small></div></div>
+      <div class="line"><div class="lt"><b>«Талли»</b><small>падение 3 дня подряд · не предлагать</small></div><div style="text-align:right"><b class="bad">—</b><small style="display:block;color:var(--text-mute)">не выдавать</small></div></div>
+    </div>
+    <div class="foot">Демо · клиенты и суммы условные.</div>
     <div class="stats" style="margin-top:14px">
       <div class="stat"><span class="l">Выдано за месяц</span><span class="v">640 млн</span><span class="s">₽</span></div>
       <div class="stat"><span class="l">Срок до выдачи</span><span class="v ok">3 дня</span><span class="s">было 11</span></div>
@@ -225,6 +233,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   <section class="panel" id="p-risk">
     <h1 class="ph">Риск-радар</h1>
     <div class="psub">Кто приближается к кассовому разрыву и через сколько недель</div>
+    <div class="callout c-warn" style="margin-top:0;margin-bottom:14px"><b class="warn" style="font-size:14px">Сигнал о падении оборота</b><div class="note" style="color:#c9b96a;margin-top:5px">Уведомление банку, когда выручка клиента падает на 15% и больше за две недели. Порог можно поменять.</div></div>
     <div class="lv-card">
       <div class="lv-chk"><div class="lv-tm" style="color:var(--bad);font-weight:600">~3 нед</div><div class="lv-dot dr"></div><div class="lv-t"><b>Бар «Талли»</b><small>выручка минус 22%, маржа тает</small></div><div class="lv-s bad">высокий</div></div>
       <div class="lv-chk"><div class="lv-tm" style="color:var(--bad);font-weight:600">~5 нед</div><div class="lv-dot dr"></div><div class="lv-t"><b>Кафе «Лист»</b><small>скидки съедают прибыль</small></div><div class="lv-s bad">высокий</div></div>
